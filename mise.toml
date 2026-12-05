@@ -1,0 +1,16 @@
+[tasks.dev]
+description = "run a Linux debug version"
+run = "nix-shell -p pkg-config gtk4 cargo glib pulseaudio --run 'cargo run --manifest-path Linux/Cargo.toml'"
+
+[tasks.build]
+description = "build the Linux release"
+run = [
+    "nix-shell -p pkg-config gtk4 cargo glib pulseaudio --run 'cargo build --manifest-path Linux/Cargo.toml --release --locked'",
+    "file Linux/target/release/Plaintext",
+    "ls -alth Linux/target/release/Plaintext",
+]
+
+[tasks.run]
+description = "run the Linux release"
+depends = ["build"]
+run = "Linux/target/release/Plaintext"
