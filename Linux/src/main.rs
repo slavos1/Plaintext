@@ -204,7 +204,7 @@ fn install_keyboard_shortcuts(state: &Rc<RefCell<AppState>>) {
 
         let key_sound_enabled = key_state.borrow().settings.key_sound_enabled;
         if key_sound_enabled && should_play_key_sound(key, modifiers) {
-            key_state.borrow_mut().key_sound.play();
+            key_state.borrow_mut().key_sound.play(key);
         }
         glib::Propagation::Proceed
     });
