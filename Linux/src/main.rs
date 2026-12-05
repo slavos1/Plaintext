@@ -349,9 +349,10 @@ fn show_open_dialog(state: &Rc<RefCell<AppState>>) {
     dialog.add_button("Cancel", gtk::ResponseType::Cancel);
     dialog.add_button("Open", gtk::ResponseType::Accept);
     let filter = gtk::FileFilter::new();
-    filter.set_name(Some("Plain text (*.md, *.txt)"));
+    filter.set_name(Some("Plain text (*.md, *.txt, *.typ)"));
     filter.add_pattern("*.md");
     filter.add_pattern("*.txt");
+    filter.add_pattern("*.typ");
     dialog.add_filter(&filter);
 
     let open_state = state.clone();
